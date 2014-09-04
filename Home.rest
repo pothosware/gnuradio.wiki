@@ -1,0 +1,45 @@
+=======================================================
+GNU Radio support for Pothos
+=======================================================
+
+This project hosts a special branch of GNU Radio with bindings for Pothos.
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+Installation
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+::
+
+    git clone https://github.com/pothosware/gnuradio.git
+    cd gnuradio
+    git checkout pothos_support
+    mkdir build
+    cd build
+    cmake ../ -DENABLE_PYTHON=OFF -DCMAKE_INSTALL_PREFIX=/usr/local
+    make -j8
+    sudo make install
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+Out of tree projects
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Out of tree projects, such as the ones found on `CGRAN.org`_,
+can also be built against this special branch of GNU Radio to gain Pothos support.
+The only change to the out of tree project is to use the copy of `GrMiscUtils.cmake found here`_.
+
+.. _`CGRAN.org`: https://www.cgran.org/
+.. _`GrMiscUtils.cmake found here`: https://github.com/pothosware/gnuradio/blob/pothos_support/cmake/Modules/GrMiscUtils.cmake
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+Implementation
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The gnuradio-runtime component has modifications to the block and executor classes to tie into the Pothos framework. Blocks built against this runtime can be connected into a Pothos::Topology, and used along-side other Pothos-supported toolkits.
+
+The GR_LIBRARY_FOO() macro, provided by the GrMiscUtils.cmake, generates a wrapper module for the target library using the `GrPothosUtil.py script`_.
+This script scan public headers and GRC XML files to generate
+block-factory registrations and `JSON block descriptions`_.
+Wrapper modules are installed into the Pothos module tree and dynamically loaded at runtime.
+
+.. _`GrPothosUtil.py script`: https://github.com/pothosware/gnuradio/blob/pothos_support/GrPothosUtil/GrPothosUtil.py
+.. _`JSON block descriptions`: https://github.com/pothosware/pothos-library/wiki/BlockDescriptionMarkup#json-markup
