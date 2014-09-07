@@ -18,7 +18,11 @@ Pothos features can compliment and enhance the GNU Radio experience:
 * `Faster compiles`_ -- no SWIG bindings required
 * `Work with other toolkits`_ supported by Pothos
 * `Signals+slots`_ for structured event handling
+
+  * Automatic slots for all setters for topology-driven control
+
 * `Feedback loops`_ demonstrate DSP concepts
+* All calls into block are `automatically thread-safe`_
 
 .. _`Live reconfiguration`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide#live-reconfiguration
 .. _`Distribute a topology design`: https://github.com/pothosware/pothos/wiki/Features#distributed-topologies
@@ -27,6 +31,7 @@ Pothos features can compliment and enhance the GNU Radio experience:
 .. _`Zero-copy buffer integration`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide#buffer-resource-api-dma
 .. _`Signals+slots`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide#signals-and-slots-api
 .. _`Feedback loops`: http://www.joshknows.com/blog?wiki_id=48&title=FeedbackLoopsAndBufferResources
+.. _`automatically thread-safe`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide#call-registry-api
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 Installation
