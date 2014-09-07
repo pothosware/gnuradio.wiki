@@ -61,7 +61,7 @@ Implementation
 The gnuradio-runtime component has modifications to the block and executor classes to tie into the Pothos framework. Blocks built against this runtime can be connected into a Pothos::Topology, and used along-side other Pothos-supported toolkits.
 
 The GR_LIBRARY_FOO() macro, provided by the GrMiscUtils.cmake, generates a wrapper module for the target library using the `GrPothosUtil.py script`_.
-This script scan public headers and GRC XML files to generate
+This script scans public headers and GRC XML files to generate
 block-factory registrations and `JSON block descriptions`_.
 Wrapper modules are installed into the Pothos module tree and dynamically loaded at runtime.
 
