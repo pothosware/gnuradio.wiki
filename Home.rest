@@ -34,6 +34,19 @@ Pothos features can compliment and enhance the GNU Radio experience:
 .. _`automatically thread-safe`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide#call-registry-api
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+Requirements
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Meet the standard build requirements for GNU Radio: http://gnuradio.org/doc/doxygen/build_guide.html
+
+Additional build requirements for GrPothosUtil.py are PLY and Cheetah.
+
+::
+
+    #Ubuntu apt-get install instructions for additional requirements
+    sudo apt-get install python-ply python-cheetah
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 Installation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
