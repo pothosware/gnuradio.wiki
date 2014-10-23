@@ -55,10 +55,10 @@ Installation
 
     git clone https://github.com/pothosware/gnuradio.git
     cd gnuradio
-    git checkout pothos_support
     mkdir build
     cd build
-    cmake ../ -DENABLE_PYTHON=OFF -DCMAKE_INSTALL_PREFIX=/usr/local
+    #use the same CMAKE_INSTALL_PREFIX as the Pothos install
+    cmake ../ -DCMAKE_INSTALL_PREFIX=/usr/local
     make -j8
     sudo make install
 
@@ -71,7 +71,7 @@ can also be built against this special branch of GNU Radio to gain Pothos suppor
 The only change to the out of tree project is to use the copy of `GrMiscUtils.cmake found here`_.
 
 .. _`CGRAN.org`: https://www.cgran.org/
-.. _`GrMiscUtils.cmake found here`: https://github.com/pothosware/gnuradio/blob/pothos_support/cmake/Modules/GrMiscUtils.cmake
+.. _`GrMiscUtils.cmake found here`: https://github.com/pothosware/gnuradio/blob/master/cmake/Modules/GrMiscUtils.cmake
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 Implementation
@@ -84,5 +84,5 @@ This script scans public headers and GRC XML files to generate
 block-factory registrations and `JSON block descriptions`_.
 Wrapper modules are installed into the Pothos module tree and dynamically loaded at runtime.
 
-.. _`GrPothosUtil.py script`: https://github.com/pothosware/gnuradio/blob/pothos_support/GrPothosUtil/GrPothosUtil.py
+.. _`GrPothosUtil.py script`: https://github.com/pothosware/gnuradio/blob/master/GrPothosUtil/GrPothosUtil.py
 .. _`JSON block descriptions`: https://github.com/pothosware/pothos-library/wiki/BlockDescriptionMarkup#json-markup
