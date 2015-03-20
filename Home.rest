@@ -43,7 +43,7 @@ This branch also installs a utility component called gr-pothos to generate Potho
 Installation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Note:** Before continuing, we recommend that you make sure that your GNU Radio install is clean. The gr-pothos utility scans installed header files and GRC blocks to generate wrappers. If your GNU Radio install is an amalgamation of recent and removed files, the generation step will fail. If this is the case, you must clean the install directories and reinstall GNU Radio.
+**Note:** Before continuing, we recommend that you make sure that your GNU Radio install is clean. The gr-pothos utility scans installed header files and GRC blocks to generate wrappers. If your GNU Radio install is an amalgamation of recent and defunct files, the generation step will fail. If this is the case, you must clean the install directories and reinstall GNU Radio. This is already recommended practice for GNU Radio users.
 
 -----------------------------------------
 Build requirements
