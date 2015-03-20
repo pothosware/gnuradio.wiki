@@ -33,17 +33,23 @@ Pothos features can compliment and enhance the GNU Radio experience:
 .. _`Feedback loops`: http://www.joshknows.com/blog?wiki_id=48&title=FeedbackLoopsAndBufferResources
 .. _`automatically thread-safe`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide#call-registry-api
 
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+-----------------------------------------
 How it works
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+-----------------------------------------
 
 This branch of GNU Radio has modifications to the gnuradio-runtime component that allows a gr::block to hook into the Pothos Framework. The changes are minimal and do not interfere with standard GNU Radio operation. The user can either install this branch of GNU Radio or merge this branch into their desired GNU Radio version to get Pothos support.
 
 This branch also installs a utility component called gr-pothos to generate Pothos block wrappers for GNU Radio. After installing GNU Radio and various out-of-tree projects, the user simply invokes gr-pothos to update the Pothos block wrappers.
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
-Requirements
+Installation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Note:** Before continuing, we recommend that you make sure that your GNU Radio install is clean. The gr-pothos utility scans installed header files and GRC blocks to generate wrappers. If your GNU Radio install is an amalgamation of recent and removed files, the generation step will fail. If this is the case, you must clean the install directories and reinstall GNU Radio.
+
+-----------------------------------------
+Build requirements
+-----------------------------------------
 
 * Meet the standard build requirements for GNU Radio: `See build guide`_.
 * Configure GNU Radio with GRC support, gr-pothos uses the block definitions.
@@ -55,12 +61,6 @@ Requirements
     sudo apt-get install python-ply
 
 .. _`See build guide`: http://gnuradio.org/doc/doxygen/build_guide.html
-
-^^^^^^^^^^^^^^^^^^^^^^^^^^
-Installation
-^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-**Note:** Before continuing, we recommend that you make sure that your GNU Radio install is clean. The gr-pothos utility scans installed header files and GRC blocks to generate wrappers. If your GNU Radio install is an amalgamation of recent and removed files, the generation step will fail. If this is the case, you must clean the install directories and reinstall GNU Radio.
 
 -----------------------------------------
 Option 1: fresh install
@@ -81,7 +81,7 @@ We are going to install GNU Radio from the Pothos branch. This is an up-to-date 
 -----------------------------------------
 Option 2: minimal update
 -----------------------------------------
-We are going to patch your installed version of GNU Radio. Only gnuradio-runtime and gr-pothos components need to be installed. The new gnuradio-runtime library should be ABI compatible with the other installed GNU Radio components:
+Alternative to Option1: We are going to patch your installed version of GNU Radio. Only gnuradio-runtime and gr-pothos components need to be installed. The new gnuradio-runtime library should be ABI compatible with the other installed GNU Radio components:
 
 ::
 
@@ -122,12 +122,14 @@ This is complicated. We are parsing header files, GRC block definitions, and gen
 Assumptions
 --------------------
 The gr-pothos utility works with the mainline GNU Radio components,
-and we cannot guarantee that it will work with every out of tree project.
+and we cannot guarantee that it will work with every out-of-tree project.
 Given a project named gr-foo, gr-pothos assumes the following:
 
 * There is a library called libgnuradio-foo.so
 * Headers are installed to include/gnuradio/foo/*.h
 * GRC files are installed to share/gnuradio/grc/blocks/foo_*.xml
+
+Again, please report problems. We can probably make the gr-pothos utility more flexible to accommodate your project.
 
 --------------------
 Not supported
