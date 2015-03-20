@@ -2,7 +2,7 @@
 GNU Radio support for Pothos
 =======================================================
 
-This project hosts a special branch of GNU Radio with bindings for Pothos.
+.. contents:: This project hosts a special branch of GNU Radio with bindings for Pothos.
 
 .. image:: https://raw.githubusercontent.com/wiki/pothosware/gnuradio/images/gr_support_screencap.png
 
@@ -34,22 +34,38 @@ Pothos features can compliment and enhance the GNU Radio experience:
 .. _`automatically thread-safe`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide#call-registry-api
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+How it works
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This branch of GNU Radio has modifications to the gnuradio-runtime component that allows a gr::block to hook into the Pothos Framework. The changes are minimal and do not interfere with standard GNU Radio operation. The user can either install this branch of GNU Radio or merge this branch into their desired GNU Radio version to get Pothos support.
+
+This branch also installs a utility component called gr-pothos to generate Pothos block wrappers for GNU Radio. After installing GNU Radio and various out-of-tree projects, the user simply invokes gr-pothos to update the Pothos block wrappers.
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 Requirements
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 * Meet the standard build requirements for GNU Radio: `See build guide`_.
-* Additional build requirements for GrPothosUtil.py are PLY and Cheetah.
+* Configure GNU Radio with GRC support, gr-pothos uses the block definitions.
+* Python PLY modules is an additional runtime requirement for GrPothosUtil.
 
 ::
 
     #Ubuntu apt-get install instructions for additional requirements
-    sudo apt-get install python-ply python-cheetah
+    sudo apt-get install python-ply
 
 .. _`See build guide`: http://gnuradio.org/doc/doxygen/build_guide.html
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 Installation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Note:** Before continuing, we recommend that you make sure that your GNU Radio install is clean. The gr-pothos utility scans installed header files and GRC blocks to generate wrappers. If your GNU Radio install is an amalgamation of recent and removed files, the generation step will fail. If this is the case, you must clean the install directories and reinstall GNU Radio.
+
+-----------------------------------------
+Option 1: fresh install
+-----------------------------------------
+We are going to install GNU Radio from the Pothos branch. This is an up-to-date copy of the GNU Radio maint branch with backwards-compatible additions. Ensure that there is no previous installation of GNU Radio on the system.
 
 ::
 
@@ -62,27 +78,58 @@ Installation
     make -j8
     sudo make install
 
+-----------------------------------------
+Option 2: minimal update
+-----------------------------------------
+We are going to patch your installed version of GNU Radio. Only gnuradio-runtime and gr-pothos components need to be installed. The new gnuradio-runtime library should be ABI compatible with the other installed GNU Radio components:
+
+::
+
+    #first merge the pothos support branch into your local copy
+    cd existing_source_tree
+    git remote add pothosware https://github.com/pothosware/gnuradio.git
+    git pull pothosware master
+
+    #next re-build and re-install GNU Radio
+    cd existing_build_tree
+    make -j8
+    sudo make install
+
+-----------------------------------------
+Generate block wrappers
+-----------------------------------------
+
+We are going to generate Pothos block wrappers for the installed GNU Radio blocks. After this step, you can use GNU Radio blocks within the Pothos framework. The installed gr-pothos component includes a CMake project that scans the GNU Radio installation, and generates Pothos block wrappers. This step should be re-run after making changes to the GNU Radio installation (including out-of-tree projects).
+
+::
+
+    mkdir gr_pothos_buid
+    #set CMAKE_INSTALL_PREFIX when using non-default prefix
+    cmake /usr/local/share/cmake/gr-pothos
+    make -j8
+    sudo make install
+
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
-Out of tree projects
+Considerations
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Out of tree projects, such as the ones found on `CGRAN.org`_,
-can also be built against this special branch of GNU Radio to gain Pothos support.
-The only change to the out of tree project is to use the copy of `GrMiscUtils.cmake found here`_.
+--------------------
+Report problems
+--------------------
+This is complicated. We are parsing header files, GRC block definitions, and generating code. There are bound to be problems. To help the effort, please report missing blocks, blocks that have errors, or appear not to function. Tell us about the issue: https://github.com/pothosware/pothos/wiki/Support
 
-.. _`CGRAN.org`: https://www.cgran.org/
-.. _`GrMiscUtils.cmake found here`: https://github.com/pothosware/gnuradio/blob/master/cmake/Modules/GrMiscUtils.cmake
+--------------------
+Assumptions
+--------------------
+The gr-pothos utility works with the mainline GNU Radio components,
+and we cannot guarantee that it will work with every out of tree project.
+Given a project named gr-foo, gr-pothos assumes the following:
 
-^^^^^^^^^^^^^^^^^^^^^^^^^^
-Implementation
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+* There is a library called libgnuradio-foo.so
+* Headers are installed to include/gnuradio/foo/*.h
+* GRC files are installed to share/gnuradio/grc/blocks/foo_*.xml
 
-The gnuradio-runtime component has modifications to the block and executor classes to tie into the Pothos framework. Blocks built against this runtime can be connected into a Pothos::Topology, and used along-side other Pothos-supported toolkits.
-
-The GR_LIBRARY_FOO() macro, provided by the GrMiscUtils.cmake, generates a wrapper module for the target library using the `GrPothosUtil.py script`_.
-This script scans public headers and GRC XML files to generate
-block-factory registrations and `JSON block descriptions`_.
-Wrapper modules are installed into the Pothos module tree and dynamically loaded at runtime.
-
-.. _`GrPothosUtil.py script`: https://github.com/pothosware/gnuradio/blob/master/GrPothosUtil/GrPothosUtil.py
-.. _`JSON block descriptions`: https://github.com/pothosware/pothos-library/wiki/BlockDescriptionMarkup#json-markup
+--------------------
+Not supported
+--------------------
+The gr-pothos utility only handles gr::block style blocks for now. That excludes hierarchical blocks and python blocks. This is a good first step as most blocks are gr::blocks. Hopefully, most missing hierarchical blocks can be recreated from their component blocks.
