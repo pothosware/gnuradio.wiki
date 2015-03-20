@@ -117,7 +117,7 @@ Report problems
 This is complicated. We are parsing header files, GRC block definitions, and generating code. There are bound to be problems. To help the effort, please report missing blocks, blocks that have errors, or appear not to function. Tell us about the issue: https://github.com/pothosware/pothos/wiki/Support
 
 --------------------
-Assumptions
+Utility assumptions
 --------------------
 The gr-pothos utility works with the mainline GNU Radio components,
 and we cannot guarantee that it will work with every out-of-tree project.
@@ -130,6 +130,6 @@ Given a project named gr-foo, gr-pothos assumes the following:
 Again, please report problems. We can probably make the gr-pothos utility more flexible to accommodate your project.
 
 --------------------
-Not supported
+Blocks not supported
 --------------------
 The gr-pothos utility only handles gr::block style blocks for now. That excludes hierarchical blocks and python blocks. This is a good first step as most blocks are gr::blocks. Hopefully, most missing hierarchical blocks can be recreated from their component blocks.
