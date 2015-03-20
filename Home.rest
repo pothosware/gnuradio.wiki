@@ -15,7 +15,6 @@ Pothos features can compliment and enhance the GNU Radio experience:
 * `Live reconfiguration`_ of the topology graph
 * `Zero-copy buffer integration`_ for DMA devices
 * `Distribute a topology design`_ across a network
-* `Faster compiles`_ -- no SWIG bindings required
 * `Work with other toolkits`_ supported by Pothos
 * `Signals+slots`_ for structured event handling
 
@@ -26,7 +25,6 @@ Pothos features can compliment and enhance the GNU Radio experience:
 
 .. _`Live reconfiguration`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide#live-reconfiguration
 .. _`Distribute a topology design`: https://github.com/pothosware/pothos/wiki/Features#distributed-topologies
-.. _`Faster compiles`: https://github.com/pothosware/pothos/wiki/FAQ#what-s-so-special-about-pothos
 .. _`Work with other toolkits`: https://github.com/pothosware/pothos/wiki/ComponentsMap
 .. _`Zero-copy buffer integration`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide#buffer-resource-api-dma
 .. _`Signals+slots`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide#signals-and-slots-api
