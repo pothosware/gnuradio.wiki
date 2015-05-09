@@ -97,13 +97,16 @@ Alternative to Option1: We are going to patch your installed version of GNU Radi
 Generate block wrappers
 -----------------------------------------
 
-We are going to generate Pothos block wrappers for the installed GNU Radio blocks. After this step, you can use GNU Radio blocks within the Pothos framework. The installed gr-pothos component includes a CMake project that scans the GNU Radio installation, and generates Pothos block wrappers. This step should be re-run after making changes to the GNU Radio installation (including out-of-tree projects).
+We are going to generate Pothos block wrappers for the installed GNU Radio blocks. After this step, you can use GNU Radio blocks within the Pothos framework. The gr-pothos component is a CMake project that scans the GNU Radio installation, and generates Pothos block wrappers. This step should be re-run after making changes to the GNU Radio installation (including out-of-tree projects).
 
 ::
 
-    mkdir gr_pothos_buid
-    #set CMAKE_INSTALL_PREFIX when using non-default prefix
-    cmake /usr/local/share/cmake/gr-pothos
+    git clone https://github.com/pothosware/gr-pothos.git
+    cd gr-pothos
+    mkdir build
+    cd build
+    #set CMAKE_INSTALL_PREFIX to match the GNU Radio install
+    cmake ../ -DCMAKE_INSTALL_PREFIX=/usr/local
     make -j8
     sudo make install
 
