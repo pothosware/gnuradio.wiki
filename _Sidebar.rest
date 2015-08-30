@@ -1,0 +1,86 @@
+* `Home`_
+
+.. _`Home`: https://github.com/pothosware/pothos/wiki
+
+-----------------------------------------------------------------
+Resources
+-----------------------------------------------------------------
+
+* `Project overview`_
+* `Getting started`_
+* `FAQ`_
+* `Video screencasts`_
+* `Demo applications`_
+* `Features summary`_
+* `Versioned releases`_
+* `Binary downloads`_
+* `Developer blog`_
+* `Help and support`_
+* `Contract services`_
+* `Contributing`_
+* `Helpful links`_
+
+.. _`Project overview`: https://github.com/pothosware/pothos/wiki/Overview
+.. _`Getting started`: https://github.com/pothosware/pothos/wiki/GettingStarted
+.. _`FAQ`: https://github.com/pothosware/pothos/wiki/FAQ
+.. _`Video screencasts`: https://www.youtube.com/channel/UCmI5j5Y2i1aK4jvlIwzOu8g
+.. _`Demo applications`: https://github.com/pothosware/pothos-demos/wiki
+.. _`Features summary`: https://github.com/pothosware/pothos/wiki/Features
+.. _`Developer blog`: http://www.joshknows.com/blog
+.. _`Versioned releases`: https://github.com/pothosware/pothos/wiki/Releases
+.. _`Binary downloads`: https://github.com/pothosware/pothos/wiki/Downloads
+.. _`Help and support`: https://github.com/pothosware/pothos/wiki/Support
+.. _`Contract services`: http://pothosware.com/#services
+.. _`Contributing`: https://github.com/pothosware/pothos/wiki/Contributing
+.. _`Helpful links`: https://github.com/pothosware/pothos/wiki/Links
+
+
+-----------------------------------------------------------------
+Documentation
+-----------------------------------------------------------------
+
+* `Build guide`_
+* `GUI Tutorial`_
+* `Doxygen docs`_
+* `PothosUtil Guide`_
+* `Blocks coding guide`_
+* `Scheduler explained`_
+* `Remote control guide`_
+* `Extending serialization`_
+
+.. _`Scheduler explained`: https://github.com/pothosware/pothos-library/wiki/SchedulerExplained
+.. _`PothosUtil Guide`: https://github.com/pothosware/pothos-library/wiki/PothosUtilGuide
+.. _`Doxygen docs`: http://pothosware.github.io/pothos/doxygen/
+.. _`Build guide`: https://github.com/pothosware/pothos/wiki/BuildGuide
+.. _`GUI Tutorial`: https://github.com/pothosware/pothos-gui/wiki/Tutorial
+.. _`Blocks coding guide`: https://github.com/pothosware/pothos-library/wiki/BlocksCodingGuide
+.. _`Extending serialization`: https://github.com/pothosware/pothos-library/wiki/ExtendingSerialization
+.. _`Remote control guide`: https://github.com/pothosware/pothos-library/wiki/RemoteControlGuide
+
+-----------------------------------------------------------------
+Toolkits
+-----------------------------------------------------------------
+
+* `Components map`_
+* `General blocks`_
+* `Comms/DSP blocks`_
+* `Graphical widgets`_
+* `Graphical plotters`_
+* `OpenCL support`_
+* `SDR devices`_
+* `Audio devices`_
+* `FPGA support`_
+* `Zynq support`_
+* `GNU Radio support`_
+
+.. _`Components map`: https://github.com/pothosware/pothos/wiki/ComponentsMap
+.. _`General blocks`: https://github.com/pothosware/pothos-blocks/wiki
+.. _`Comms/DSP blocks`: https://github.com/pothosware/pothos-comms/wiki
+.. _`Graphical widgets`: https://github.com/pothosware/pothos-widgets/wiki
+.. _`Graphical plotters`: https://github.com/pothosware/pothos-plotters/wiki
+.. _`OpenCL support`: https://github.com/pothosware/pothos-opencl/wiki
+.. _`SDR devices`: https://github.com/pothosware/pothos-sdr/wiki
+.. _`Audio devices`: https://github.com/pothosware/pothos-audio/wiki
+.. _`FPGA support`: https://github.com/pothosware/pothos-fpga/wiki
+.. _`Zynq support`: https://github.com/pothosware/pothos-zynq/wiki
+.. _`GNU Radio support`: https://github.com/pothosware/gnuradio/wiki
