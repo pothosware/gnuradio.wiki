@@ -69,6 +69,7 @@ We are going to install GNU Radio from the Pothos branch. This is an up-to-date 
 
     git clone https://github.com/pothosware/gnuradio.git
     cd gnuradio
+    git submodule init && git submodule update #volk submodule
     mkdir build
     cd build
     #use the same CMAKE_INSTALL_PREFIX as the Pothos install
