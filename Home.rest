@@ -35,9 +35,15 @@ Pothos features can compliment and enhance the GNU Radio experience:
 How it works
 -----------------------------------------
 
-This branch of GNU Radio has modifications to the gnuradio-runtime component that allows a gr::block to hook into the Pothos Framework. The changes are minimal and do not interfere with standard GNU Radio operation. The user can either install this branch of GNU Radio or merge this branch into their desired GNU Radio version to get Pothos support.
+The `gr-runtime project`_ is fork of the GNU Radio runtime library
+that has modifications to allow a gr::block to hook into the Pothos Framework.
+The changes are minimal and do not interfere with standard GNU Radio operation.
+The `gr-pothos project`_ generates Pothos block wrappers for GNU Radio.
+After installing GNU Radio and various out-of-tree projects,
+the user simply invokes gr-pothos to update the Pothos block wrappers.
 
-This branch also installs a utility component called gr-pothos to generate Pothos block wrappers for GNU Radio. After installing GNU Radio and various out-of-tree projects, the user simply invokes gr-pothos to update the Pothos block wrappers.
+.. _`gr-runtime project`: https://github.com/pothosware/gr-runtime/blob/master/README.md
+.. _`gr-pothos project`: https://github.com/pothosware/gr-pothos/blob/master/README.md
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 Installation
@@ -50,7 +56,6 @@ Build requirements
 -----------------------------------------
 
 * Meet the standard build requirements for GNU Radio: `See build guide`_.
-* Configure GNU Radio with GRC support, gr-pothos uses the block definitions.
 * Python PLY modules is an additional runtime requirement for GrPothosUtil.
 
 ::
@@ -61,15 +66,27 @@ Build requirements
 .. _`See build guide`: http://gnuradio.org/doc/doxygen/build_guide.html
 
 -----------------------------------------
-Option 1: fresh install
+Install GNU Radio
 -----------------------------------------
-We are going to install GNU Radio from the Pothos branch. This is an up-to-date copy of the GNU Radio maint branch with backwards-compatible additions. Ensure that there is no previous installation of GNU Radio on the system.
+
+Install GNURadio by the standard means, either a binary installer or from source (`See build guide`_).
+Also, make sure to configure GNU Radio with GRC support as gr-pothos requires the block definitions.
+**Note:** Users must install the v3.7.8.1 release of GNU Radio.
+Currently gr-runtime only supports v3.7.8.1,
+however we will try to track master and other releases in the future.
+
+-----------------------------------------
+Install runtime support
+-----------------------------------------
+
+We are going to install a modified GNURadio runtime library with Pothos block support.
+Because this step replaces the installed gnuradio-runtime library,
+it must be rerun any time that GNU Radio is re-installed.
 
 ::
 
-    git clone https://github.com/pothosware/gnuradio.git
-    cd gnuradio
-    git submodule init && git submodule update #volk submodule
+    git clone https://github.com/pothosware/gr-runtime.git
+    cd gr-runtime
     mkdir build
     cd build
     #use the same CMAKE_INSTALL_PREFIX as the Pothos install
@@ -77,22 +94,11 @@ We are going to install GNU Radio from the Pothos branch. This is an up-to-date 
     make -j8
     sudo make install
 
------------------------------------------
-Option 2: minimal update
------------------------------------------
-Alternative to Option1: We are going to patch your installed version of GNU Radio. Only gnuradio-runtime and gr-pothos components need to be installed. The new gnuradio-runtime library should be ABI compatible with the other installed GNU Radio components:
-
+Confirm that the install was successful:
 ::
 
-    #first merge the pothos support branch into your local copy
-    cd existing_source_tree
-    git remote add pothosware https://github.com/pothosware/gnuradio.git
-    git pull pothosware master
-
-    #next re-build and re-install GNU Radio
-    cd existing_build_tree
-    make -j8
-    sudo make install
+    $ gnuradio-config-info --enabled-components
+    gnuradio-runtime;gr-ctrlport;pothos-support
 
 -----------------------------------------
 Generate block wrappers
