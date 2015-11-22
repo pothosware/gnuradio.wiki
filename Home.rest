@@ -10,7 +10,7 @@ GNU Radio support for Pothos
 Features
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Pothos features can compliment and enhance the GNU Radio experience:
+Pothos features can complement and enhance the GNU Radio experience:
 
 * `Live reconfiguration`_ of the topology graph
 * `Zero-copy buffer integration`_ for DMA devices
