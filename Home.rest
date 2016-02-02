@@ -71,8 +71,8 @@ Install GNU Radio
 
 Install GNURadio by the standard means, either a binary installer or from source (`See build guide`_).
 Also, make sure to configure GNU Radio with GRC support as gr-pothos requires the block definitions.
-**Note:** Users must install the v3.7.8.1 release of GNU Radio.
-Currently gr-runtime only supports v3.7.8.1,
+**Note:** Users must install the v3.7.9 release of GNU Radio.
+Currently gr-runtime only supports v3.7.9,
 however we will try to track master and other releases in the future.
 
 -----------------------------------------
