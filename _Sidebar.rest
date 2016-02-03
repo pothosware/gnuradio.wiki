@@ -15,7 +15,6 @@ Resources
 * `Demo applications`_
 * `Features summary`_
 * `Versioned releases`_
-* `Binary downloads`_
 * `Developer blog`_
 * `Help and support`_
 * `Contract services`_
@@ -30,12 +29,26 @@ Resources
 .. _`Features summary`: https://github.com/pothosware/pothos/wiki/Features
 .. _`Developer blog`: http://www.joshknows.com/blog
 .. _`Versioned releases`: https://github.com/pothosware/pothos/wiki/Releases
-.. _`Binary downloads`: https://github.com/pothosware/pothos/wiki/Downloads
 .. _`Help and support`: https://github.com/pothosware/pothos/wiki/Support
 .. _`Contract services`: http://pothosware.com/#services
 .. _`Contributing`: https://github.com/pothosware/pothos/wiki/Contributing
 .. _`Helpful links`: https://github.com/pothosware/pothos/wiki/Links
 
+-----------------------------------------------------------------
+Downloads
+-----------------------------------------------------------------
+
+* `Downloads`_
+* `Windows`_
+* `OSX`_
+* `Ubuntu`_
+* `OpenSUSE`_
+
+.. _`Downloads`: https://github.com/pothosware/pothos/wiki/Downloads
+.. _`Ubuntu`: https://github.com/pothosware/pothos/wiki/Ubuntu
+.. _`Windows`: https://github.com/pothosware/PothosSDR/wiki
+.. _`OSX`: https://github.com/pothosware/homebrew-pothos/wiki
+.. _`OpenSUSE`: https://build.opensuse.org/project/show/home:mnhauke:sdr
 
 -----------------------------------------------------------------
 Documentation
